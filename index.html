@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Profile Card</title>
+    <style>
+        
+       body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #eef2ff;
+    margin: 0;
+}
+
+#profileCard {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(124, 58, 237, 0.15);
+    text-align: center;
+    width: 300px;
+    transition: background-color 0.3s ease;
+}
+
+.active-status {
+    background-color: #ede9fe; 
+    border: 2px solid #7c3aed;
+}
+
+#profileImage {
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    margin-bottom: 10px;
+    border: 3px solid #7c3aed; 
+}
+
+#profileName {
+    margin: 10px 0 5px 0;
+    color: #1e1b4b; 
+}
+
+#profileRole {
+    color: #7c3aed; 
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+#profileBio {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 0 0;
+    border: none;
+    border-radius: 6px;
+    background-color: #7c3aed; 
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background-color: #5b21b6; 
+}
+    </style>
+</head>
+<body>
+
+  
+    <div id="profileCard">
+        <img id="profileImage" src="https://images.unsplash.com/photo-1556742044-3c52d6e88c62?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDE%3D100x100" alt="Profile Image">
+        <h2 id="profileName">Asemahle Nkunkuma</h2>
+        <p id="profileRole">Software Developer</p>
+        <p id="profileBio">Passionate about coding and learning new technologies.</p>
+
+        <button id="updateNameBtn">Update Name</button>
+        <button id="updateRoleBtn">Update Role</button>
+        <button id="toggleStatusBtn">Toggle Active Status</button>
+        <button id="changeImageBtn">Change Image</button>
+    </div>
+
+    <script>
+        
+        const profileCard = document.getElementById('profileCard');
+        const profileName = document.getElementById('profileName');
+        const profileRole = document.getElementById('profileRole');
+        const profileImage = document.getElementById('profileImage');
+
+        const updateNameBtn = document.getElementById('updateNameBtn');
+        const updateRoleBtn = document.getElementById('updateRoleBtn');
+        const toggleStatusBtn = document.getElementById('toggleStatusBtn');
+        const changeImageBtn = document.getElementById('changeImageBtn');
+
+        
+        updateNameBtn.addEventListener('click', function() {
+            const newName = prompt('Enter a new name:');
+            
+            if (newName !== null && newName.trim() !== '') {
+                profileName.textContent = newName;
+            }
+        });
+
+        
+        updateRoleBtn.addEventListener('click', function() {
+            const newRole = prompt('Enter a new role:');
+            if (newRole !== null && newRole.trim() !== '') {
+                profileRole.textContent = newRole;
+            }
+        });
+
+        
+        toggleStatusBtn.addEventListener('click', function() {
+            profileCard.classList.toggle('active-status');
+        });
+
+        
+        changeImageBtn.addEventListener('click', function() {
+            const newImageUrl = prompt('Enter a new image URL:');
+            if (newImageUrl !== null && newImageUrl.trim() !== '') {
+                profileImage.src = newImageUrl;
+            }
+        });
+    </script>
+
+</body>
+</html>
